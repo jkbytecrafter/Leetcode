@@ -1,14 +1,19 @@
 class Solution {
-    public boolean dfs(ArrayList<ArrayList<Integer>> adj,int curr,int[] color,int currColor){
-        color[curr]=currColor;
-        for(int neigh:adj.get(curr)){
-            if(color[neigh]==color[curr]) return false;
+    public boolean bfs(ArrayList<ArrayList<Integer>> adj,int curr,int[] color,int currColor){
+       color[curr]=currColor;
+       Queue<Integer> q=new LinkedList<>();
+       q.add(curr);
+       while(!q.isEmpty()){
+        int node=q.poll();
+        for(int neigh:adj.get(node)){
+            if(color[neigh]==color[node]) return false;
             if(color[neigh]==-1){
-                int colorNeigh=1-currColor;
-                if(dfs(adj,neigh,color,colorNeigh)==false) return false;
+                color[neigh]=1-color[node];
+                q.add(neigh);
             }
         }
-        return true;
+       }
+       return true;
     }
     public boolean isBipartite(int[][] graph) {
         int v=graph.length;
@@ -27,7 +32,7 @@ class Solution {
         int currColor=0;
         for(int i=0;i<v;i++){
             if(color[i]==-1){
-                if(dfs(adj,i,color,currColor) == false){
+                if(bfs(adj,i,color,currColor) == false){
                     return false;
                 }
             }
